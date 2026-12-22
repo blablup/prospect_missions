@@ -34,6 +34,7 @@
         </do_if>
 
         <do_if value="if global.$pm_check_existing? then global.$pm_check_existing else true">
+          <set_value name="$PM_New" exact="false"/>
           <do_all exact="$ResourceList.count" counter="$i">
             <set_value name="$ware" exact="$ResourceList.{$i}"/>
             <do_if value="$pm_dbg">
@@ -47,6 +48,7 @@
                 </do_if>
                 <do_if value="$ResourceListDone.{$i} == null and ($PM_Probe.bestyieldrating.{$ware} ge ($ResourceYieldRatingList.{$i} + $pm_tol))">
                   <set_value name="$ResourceListDone.{$i}" exact="1" comment="bestanden"/>
+                  <set_value name="$PM_New" exact="true"/>
                   <do_if value="$pm_dbg">
                     <debug_text text="'[PM]     -> PASSED via existing probe'" filter="error"/>
                   </do_if>
@@ -71,9 +73,10 @@
             <set_value name="$feedbackvalue" exact="1" comment="Erfolg"/>
             <signal_cue cue="Cleanup"/>
           </do_if>
-          <do_else>
+          <!-- Only refresh the briefing when a resource was newly fulfilled. -->
+          <do_elseif value="$PM_New">
             <signal_cue cue="UpdateBriefing"/>
-          </do_else>
+          </do_elseif>
         </do_if>
       </actions>
     </cue>
