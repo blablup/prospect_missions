@@ -15,7 +15,8 @@
 
     <!-- ══════════ INITIALISIERUNG ══════════
          Defaults setzen, dann ggf. aus dem Savegame (player.entity) ueberschreiben.
-         Greift bei jedem Laden. Der Patch in rml_find_resources nutzt zusaetzlich
+         Laeuft nur EINMAL pro Spielstand (Cue bleibt danach "complete"); die
+         global.$pm_*-Werte stehen danach selbst im Savegame. Der Patch in rml_find_resources nutzt zusaetzlich
          Inline-Defaults, sodass die Lockerung auch ohne diesen Init und ohne SMAPI
          funktioniert. -->
     <cue name="PM_Init">

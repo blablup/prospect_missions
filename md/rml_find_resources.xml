@@ -10,7 +10,7 @@
   <!-- (1) Erfolgsvergleich lockern.
        Vanilla: probe.bestyieldrating >= gefordert (exakter 0-15-Rating).
        Neu:     probe.bestyieldrating >= gefordert + Toleranz (Default -2).
-       Loest das Rundungsproblem: sichtbar ★★★★, intern aber knapp drunter. -->
+       Vanilla verlangt den Bestwert des Sektors; ein Drittelstern darunter reicht sonst nicht. -->
   <replace sel='//cue[@name="CheckMissionStatus"]/actions//do_if[@value="$Probe.bestyieldrating.{$ware} ge $ResourceYieldRatingList.{$i}"]/@value'>$Probe.bestyieldrating.{$ware} ge ($ResourceYieldRatingList.{$i} + (if global.$pm_tolerance? then global.$pm_tolerance else -2))</replace>
 
   <!-- (2) Bereits platzierte Spieler-Ressourcensonden im Zielsektor mitpruefen.

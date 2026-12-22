@@ -10,9 +10,8 @@
 
   Stand 1.0 (v100):
     - Erfolgsvergleich in rml_find_resources mit konfigurierbarer Toleranz
-      (Default -2 Rating-Punkte ~= 2/3 Stern). Behebt das Problem, dass eine
-      Sonde mit sichtbar gleicher Sternzahl trotzdem als "nicht genuegend"
-      gewertet wird (Vergleich nutzt den exakten 0-15-Rating, die UI rundet).
+      (Default -2 Rating-Punkte ~= 2/3 Stern). Vanilla verlangt den
+      Bestwert des ganzen Sektors, schon ein Drittelstern weniger reicht nicht.
     - Bereits platzierte Spieler-Ressourcensonden im Zielsektor werden
       ebenfalls geprueft (Loop alle 300s, abschaltbar). Vanilla wertet nur
       neu gestartete Sonden.

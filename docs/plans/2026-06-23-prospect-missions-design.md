@@ -21,7 +21,8 @@ dauerhaft "nicht genügend Ressourcen" gemeldet.
   Verglichen wird der **exakte Rating-Wert** (0–15-Skala).
 - `md/lib_generic.xml` (`GenerateRatingStarsText`): Sterne = `floor(Rating/3)`,
   d.h. **1 voller Stern = 3 Rating-Punkte**, max. 5 Sterne (Rating 15).
-  Die Sonden-UI ("Sammelrate ★★★★") rundet visuell; der Vergleich nicht.
+  (Korrektur 2026-12-22: Die Sonden-UI rundet NICHT, sie zeigt Drittelsterne;
+  Rating 11 erscheint als 3⅔ Sterne.)
   Beispiel: Sonde Rating 11 (≈3⅔ Sterne, sieht aus wie 4) vs. gefordert 12 →
   "nicht genügend", obwohl beides wie ★★★★ aussieht.
 - Zusätzlich (im Vanilla-Code als TODO vermerkt, `rml_find_resources.xml:122`):

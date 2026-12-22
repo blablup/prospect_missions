@@ -9,11 +9,11 @@ Die Mission verlangt eine Ressource mit z.B. ★★★★. Man findet Fundorte, 
 der Sonden-Anzeige genau diese Sternzahl haben — die Mission meldet aber
 weiterhin *"nicht genügend Ressourcen"*.
 
-Ursache: Intern wird auf einer **0–15-Rating-Skala** verglichen
-(1 voller Stern = 3 Punkte), die UI rundet die Sterne aber. Eine Sonde mit
-Rating 11 sieht aus wie 4 Sterne, liegt aber unter dem geforderten Rating 12.
-Außerdem wertet das Spiel nur **neu gestartete** Sonden, nicht bereits
-platzierte.
+Ursache: Die Mission verlangt genau den **Bestwert des ganzen Sektors** (interne
+Rating-Skala 0–15, 1 voller Stern = 3 Punkte). Schon ein Drittelstern weniger
+(z.B. Rating 11 = 3⅔ statt 12 = 4 Sterne) reicht nicht, der Unterschied ist in der
+Anzeige leicht zu übersehen. Außerdem wertet das Spiel nur **neu gestartete**
+Sonden, nicht bereits platzierte.
 
 ## Was der Mod tut
 
@@ -23,6 +23,9 @@ platzierte.
 - **Bereits platzierte** spielereigene Ressourcensonden im Zielsektor werden
   ebenfalls geprüft (Loop alle 300 s, abschaltbar).
 - Wirkt auch auf **bereits laufende** Missionen.
+- Gilt für alle Missionen, die dieselbe Vanilla-Bibliothek (`RML_Find_Resources`)
+  nutzen, also auch für die Ressourcensuche in den Bergbau- und Hilfsmissionen
+  (`GMC_Supervised_Mining`, `GMC_Assisted_Task`).
 
 ## Konfiguration
 
