@@ -24,9 +24,10 @@
         <event_game_loaded/>
       </conditions>
       <actions>
-        <!-- Toleranz: um wie viele Rating-Punkte (0-15-Skala, 3 = 1 voller Stern)
-             die Sonde unter dem geforderten Wert liegen darf. Default -2. -->
-        <set_value name="global.$pm_tolerance" exact="-2"/>
+        <!-- Tolerance in rating points (3 = one star) by which a probe may miss the required value.
+             The game only knows whole stars (libraries/regionyields.xml: 3, 6, 9, 12, 15), so it has to be
+             a multiple of 3. Default: one star. -->
+        <set_value name="global.$pm_tolerance" exact="-3"/>
         <!-- Bereits platzierte Spieler-Sonden im Zielsektor mitpruefen. Default an. -->
         <set_value name="global.$pm_check_existing" exact="true"/>
         <!-- Count placed probes only inside the search area shown on the map. Default off. -->
@@ -50,6 +51,23 @@
 
         <do_if value="global.$pm_debug">
           <debug_text text="'[PM] Init: tolerance=' + global.$pm_tolerance + ' check_existing=' + global.$pm_check_existing + ' debug=' + global.$pm_debug" filter="error"/>
+        </do_if>
+      </actions>
+    </cue>
+
+    <!-- Up to 1.0.2 the tolerance could be 1 to 6 points: 1 and 2 (the default) had no effect, 3 to 5 meant one star.
+         Runs once per savegame and turns 1 to 5 into one star. The delay lets PM_Init go first. -->
+    <cue name="PM_Whole_Stars">
+      <conditions>
+        <event_game_loaded/>
+      </conditions>
+      <delay exact="1s"/>
+      <actions>
+        <do_if value="global.$pm_tolerance? and global.$pm_tolerance lt 0 and global.$pm_tolerance gt -6">
+          <set_value name="global.$pm_tolerance" exact="-3"/>
+        </do_if>
+        <do_if value="player.entity.$pm_saved_tolerance? and player.entity.$pm_saved_tolerance lt 0 and player.entity.$pm_saved_tolerance gt -6">
+          <set_value name="player.entity.$pm_saved_tolerance" exact="-3"/>
         </do_if>
       </actions>
     </cue>
@@ -80,9 +98,8 @@
     <cue name="PM_Menu_Fill" instantiate="true">
       <conditions><event_cue_signalled/></conditions>
       <actions>
-        <!-- Toleranz invertiert anzeigen: Slider 0..6 = "Nachsicht", intern negativ.
-             0 = streng (Vanilla), hoeher = einfacher. -->
-        <set_value name="$tol_display" exact="if global.$pm_tolerance? then -global.$pm_tolerance else 2"/>
+        <!-- The slider shows whole stars: 0 = strict (vanilla), higher = easier. -->
+        <set_value name="$tol_display" exact="if global.$pm_tolerance? then (-global.$pm_tolerance)i / 3 else 1"/>
         <set_value name="$chk" exact="if global.$pm_check_existing? then global.$pm_check_existing else true"/>
         <set_value name="$area" exact="if global.$pm_area_only? then global.$pm_area_only else false"/>
         <set_value name="$dbg" exact="if global.$pm_debug? then global.$pm_debug else false"/>
@@ -100,7 +117,7 @@
           param="table[$col=1, $text=readtext.{55801}.{10}]"/>
         <signal_cue_instantly cue="md.Simple_Menu_API.Make_Slider"
           param="table[$col=2, $colSpan=2,
-                       $min=0, $max=6, $start=$tol_display, $step=1,
+                       $min=0, $max=2, $start=$tol_display, $step=1,
                        $echo='pm_tolerance',
                        $onSliderCellConfirm=PM_Slider_Confirm]"/>
 
@@ -141,8 +158,8 @@
       <conditions><event_cue_signalled/></conditions>
       <actions>
         <do_if value="event.param.$echo == 'pm_tolerance'">
-          <set_value name="global.$pm_tolerance"             exact="-event.param.$value"/>
-          <set_value name="player.entity.$pm_saved_tolerance" exact="-event.param.$value"/>
+          <set_value name="global.$pm_tolerance"             exact="-3 * (event.param.$value)i"/>
+          <set_value name="player.entity.$pm_saved_tolerance" exact="-3 * (event.param.$value)i"/>
           <do_if value="global.$pm_debug? and global.$pm_debug">
             <debug_text text="'[PM] Toleranz: ' + global.$pm_tolerance" filter="error"/>
           </do_if>

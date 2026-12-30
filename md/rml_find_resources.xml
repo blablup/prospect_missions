@@ -9,9 +9,9 @@
 
   <!-- (1) Erfolgsvergleich lockern.
        Vanilla: probe.bestyieldrating >= gefordert (exakter 0-15-Rating).
-       Neu:     probe.bestyieldrating >= gefordert + Toleranz (Default -2).
-       Vanilla verlangt den Bestwert des Sektors; ein Drittelstern darunter reicht sonst nicht. -->
-  <replace sel='//cue[@name="CheckMissionStatus"]/actions//do_if[@value="$Probe.bestyieldrating.{$ware} ge $ResourceYieldRatingList.{$i}"]/@value'>$Probe.bestyieldrating.{$ware} ge ($ResourceYieldRatingList.{$i} + (if global.$pm_tolerance? then global.$pm_tolerance else -2))</replace>
+       Neu:     probe.bestyieldrating >= gefordert + Toleranz (Default -3 = ein Stern).
+       Vanilla verlangt den Bestwert des Sektors; Bewertungen gibt es nur in ganzen Sternen (3 Punkte). -->
+  <replace sel='//cue[@name="CheckMissionStatus"]/actions//do_if[@value="$Probe.bestyieldrating.{$ware} ge $ResourceYieldRatingList.{$i}"]/@value'>$Probe.bestyieldrating.{$ware} ge ($ResourceYieldRatingList.{$i} + (if global.$pm_tolerance? then global.$pm_tolerance else -3))</replace>
 
   <!-- (2) Bereits platzierte Spieler-Ressourcensonden im Zielsektor mitpruefen.
        Vanilla wertet nur neu gestartete Sonden (siehe Vanilla-TODO in
@@ -26,7 +26,7 @@
         <event_cue_signalled/>
       </conditions>
       <actions>
-        <set_value name="$pm_tol" exact="if global.$pm_tolerance? then global.$pm_tolerance else -2"/>
+        <set_value name="$pm_tol" exact="if global.$pm_tolerance? then global.$pm_tolerance else -3"/>
         <set_value name="$pm_dbg" exact="if global.$pm_debug? then global.$pm_debug else false"/>
         <!-- Optional: only probes inside the search area of the objective. Missions without an area use the whole sector. -->
         <set_value name="$PM_AreaOnly" exact="(if global.$pm_area_only? then global.$pm_area_only else false) and $RandomOffset? and ($ObjectiveRadius gt 0km) and $ResultSpace.exists"/>
