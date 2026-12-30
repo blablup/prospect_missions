@@ -28,9 +28,11 @@
       <actions>
         <set_value name="$pm_tol" exact="if global.$pm_tolerance? then global.$pm_tolerance else -2"/>
         <set_value name="$pm_dbg" exact="if global.$pm_debug? then global.$pm_debug else false"/>
+        <!-- Optional: only probes inside the search area of the objective. Missions without an area use the whole sector. -->
+        <set_value name="$PM_AreaOnly" exact="(if global.$pm_area_only? then global.$pm_area_only else false) and $RandomOffset? and ($ObjectiveRadius gt 0km) and $ResultSpace.exists"/>
         <find_object name="$PM_Probes" class="class.resourceprobe" space="$Space" owner="faction.player" multiple="true"/>
         <do_if value="$pm_dbg">
-          <debug_text text="'[PM] scan: space=' + $Space.knownname + ' tol=' + $pm_tol + ' player-probes=' + $PM_Probes.count + ' resources=' + $ResourceList.count" filter="error"/>
+          <debug_text text="'[PM] scan: space=' + $Space.knownname + ' tol=' + $pm_tol + ' player-probes=' + $PM_Probes.count + ' resources=' + $ResourceList.count + ' area_only=' + $PM_AreaOnly" filter="error"/>
         </do_if>
 
         <do_if value="if global.$pm_check_existing? then global.$pm_check_existing else true">
@@ -43,10 +45,11 @@
             <do_if value="$ResourceListDone.{$i} == null" comment="noch nicht gefunden">
               <do_all exact="$PM_Probes.count" counter="$pi">
                 <set_value name="$PM_Probe" exact="$PM_Probes.{$pi}"/>
+                <set_value name="$PM_InArea" exact="(not $PM_AreaOnly) or ($PM_Probe.distanceto.[$ResultSpace, $RandomOffset] le $ObjectiveRadius)"/>
                 <do_if value="$pm_dbg">
-                  <debug_text text="'[PM]     probe ' + $PM_Probe + ' bestyieldrating=' + $PM_Probe.bestyieldrating.{$ware}" filter="error"/>
+                  <debug_text text="'[PM]     probe ' + $PM_Probe + ' bestyieldrating=' + $PM_Probe.bestyieldrating.{$ware} + ' in_area=' + $PM_InArea" filter="error"/>
                 </do_if>
-                <do_if value="$ResourceListDone.{$i} == null and ($PM_Probe.bestyieldrating.{$ware} ge ($ResourceYieldRatingList.{$i} + $pm_tol))">
+                <do_if value="$PM_InArea and $ResourceListDone.{$i} == null and ($PM_Probe.bestyieldrating.{$ware} ge ($ResourceYieldRatingList.{$i} + $pm_tol))">
                   <set_value name="$ResourceListDone.{$i}" exact="1" comment="bestanden"/>
                   <set_value name="$PM_New" exact="true"/>
                   <do_if value="$pm_dbg">

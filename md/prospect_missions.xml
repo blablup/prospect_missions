@@ -29,6 +29,8 @@
         <set_value name="global.$pm_tolerance" exact="-2"/>
         <!-- Bereits platzierte Spieler-Sonden im Zielsektor mitpruefen. Default an. -->
         <set_value name="global.$pm_check_existing" exact="true"/>
+        <!-- Count placed probes only inside the search area shown on the map. Default off. -->
+        <set_value name="global.$pm_area_only" exact="false"/>
         <!-- Debug-Log ins debuglog.log. Default aus. -->
         <set_value name="global.$pm_debug" exact="false"/>
 
@@ -38,6 +40,9 @@
         </do_if>
         <do_if value="player.entity.$pm_saved_check_existing?">
           <set_value name="global.$pm_check_existing" exact="player.entity.$pm_saved_check_existing"/>
+        </do_if>
+        <do_if value="player.entity.$pm_saved_area_only?">
+          <set_value name="global.$pm_area_only" exact="player.entity.$pm_saved_area_only"/>
         </do_if>
         <do_if value="player.entity.$pm_saved_debug?">
           <set_value name="global.$pm_debug" exact="player.entity.$pm_saved_debug"/>
@@ -79,6 +84,7 @@
              0 = streng (Vanilla), hoeher = einfacher. -->
         <set_value name="$tol_display" exact="if global.$pm_tolerance? then -global.$pm_tolerance else 2"/>
         <set_value name="$chk" exact="if global.$pm_check_existing? then global.$pm_check_existing else true"/>
+        <set_value name="$area" exact="if global.$pm_area_only? then global.$pm_area_only else false"/>
         <set_value name="$dbg" exact="if global.$pm_debug? then global.$pm_debug else false"/>
 
         <!-- Hinweiszeile -->
@@ -107,6 +113,16 @@
                        $width='Helper.standardButtonHeight', $height='Helper.standardButtonHeight']"/>
         <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text"
           param="table[$col=2, $colSpan=2, $halign='left', $text=readtext.{55801}.{11}]"/>
+
+        <!-- Search area checkbox -->
+        <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"
+          param="table[$selectable=true]"/>
+        <signal_cue_instantly cue="md.Simple_Menu_API.Make_CheckBox"
+          param="table[$col=1, $echo='pm_area_only', $onClick=PM_CheckBox_Set,
+                       $checked=$area, $x=20,
+                       $width='Helper.standardButtonHeight', $height='Helper.standardButtonHeight']"/>
+        <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text"
+          param="table[$col=2, $colSpan=2, $halign='left', $text=readtext.{55801}.{14}]"/>
 
         <!-- Debug-Log-Checkbox -->
         <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"
@@ -143,6 +159,10 @@
           <set_value name="global.$pm_check_existing"             exact="$on"/>
           <set_value name="player.entity.$pm_saved_check_existing" exact="$on"/>
         </do_if>
+        <do_elseif value="event.param.$echo == 'pm_area_only'">
+          <set_value name="global.$pm_area_only"             exact="$on"/>
+          <set_value name="player.entity.$pm_saved_area_only" exact="$on"/>
+        </do_elseif>
         <do_elseif value="event.param.$echo == 'pm_debug'">
           <set_value name="global.$pm_debug"             exact="$on"/>
           <set_value name="player.entity.$pm_saved_debug" exact="$on"/>
