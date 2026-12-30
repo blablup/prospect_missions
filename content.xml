@@ -2,7 +2,7 @@
 <!--
   Prospect Missions Tweak
   Autor   : Rumo von Zamonien
-  Version : 102  (1.0.2, history in CHANGELOG.md)
+  Version : 110  (1.1.0, history in CHANGELOG.md)
   X4      : 9.x
 
   Macht die generischen "Bezug aus lokalen Regionen"-Missionen
@@ -10,10 +10,10 @@
 
   Stand 1.0 (v100):
     - Erfolgsvergleich in rml_find_resources mit konfigurierbarer Toleranz
-      (Default -2 Rating-Punkte ~= 2/3 Stern). Vanilla verlangt den
-      Bestwert des ganzen Sektors, schon ein Drittelstern weniger reicht nicht.
+      (seit 1.1.0 in ganzen Sternen, Default ein Stern). Vanilla verlangt den
+      Bestwert des ganzen Sektors.
     - Bereits platzierte Spieler-Ressourcensonden im Zielsektor werden
-      ebenfalls geprueft (Loop alle 300s, abschaltbar). Vanilla wertet nur
+      ebenfalls geprueft (Loop alle 30s, abschaltbar). Vanilla wertet nur
       neu gestartete Sonden.
     - Wirkt auch auf bereits laufende Missionen (MD-Action-Logik wird beim
       Laden neu eingelesen).
@@ -32,8 +32,8 @@
 <content
   id="prospect_missions"
   name="Prospect Missions Tweak"
-  description="Makes the generic 'Find Resources' guild missions playable again. Adds a configurable yield-rating tolerance so probes slightly below the best deposit of the sector count, and also evaluates resource probes you already placed in the target sector. Works on missions already in progress. Optional in-game options menu via Simple Menu API."
-  version="102"
+  description="Makes the generic 'Find Resources' guild missions playable again. Probes may miss the best rating of the sector by a configurable number of stars, and also evaluates resource probes you already placed in the target sector. Works on missions already in progress. Optional in-game options menu via Simple Menu API."
+  version="110"
   date="2026-12-30"
   author="Rumo von Zamonien"
   save="false"
@@ -42,7 +42,7 @@
 
   <!--
     optional="true": Mod laedt auch ohne sn_mod_support_apis. Ohne das API
-    fehlt nur das Optionsmenue; die Defaults (Toleranz -2, vorhandene Sonden an)
+    fehlt nur das Optionsmenue; die Defaults (ein Stern, vorhandene Sonden an)
     gelten trotzdem. "ws_2042901274" ist die Steam-Workshop-ID.
   -->
   <dependency id="ws_2042901274" optional="true"/>

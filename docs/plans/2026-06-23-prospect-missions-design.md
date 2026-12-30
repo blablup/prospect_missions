@@ -22,7 +22,8 @@ dauerhaft "nicht genügend Ressourcen" gemeldet.
 - `md/lib_generic.xml` (`GenerateRatingStarsText`): Sterne = `floor(Rating/3)`,
   d.h. **1 voller Stern = 3 Rating-Punkte**, max. 5 Sterne (Rating 15).
   (Korrektur 2026-12-22: Die Sonden-UI rundet NICHT, sie zeigt Drittelsterne;
-  Rating 11 erscheint als 3⅔ Sterne.)
+  Rating 11 erscheint als 3⅔ Sterne. Korrektur 2026-12-30: Solche Zwischenwerte gibt es nicht, `libraries/regionyields.xml`
+  kennt nur 3, 6, 9, 12, 15; ab 1.1.0 rechnet der Mod daher in ganzen Sternen, Default ein Stern.)
   Beispiel: Sonde Rating 11 (≈3⅔ Sterne, sieht aus wie 4) vs. gefordert 12 →
   "nicht genügend", obwohl beides wie ★★★★ aussieht.
 - Zusätzlich (im Vanilla-Code als TODO vermerkt, `rml_find_resources.xml:122`):

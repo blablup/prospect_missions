@@ -5,23 +5,21 @@ Macht die generischen **"Bezug aus lokalen Regionen"**-Missionen
 
 ## Problem
 
-Die Mission verlangt eine Ressource mit z.B. ★★★★. Man findet Fundorte, die in
-der Sonden-Anzeige genau diese Sternzahl haben — die Mission meldet aber
-weiterhin *"nicht genügend Ressourcen"*.
+Die Mission verlangt eine Ressource mit z.B. ★★★★. Man findet gute Fundorte —
+die Mission meldet aber weiterhin *"nicht genügend Ressourcen"*.
 
-Ursache: Die Mission verlangt genau den **Bestwert des ganzen Sektors** (interne
-Rating-Skala 0–15, 1 voller Stern = 3 Punkte). Schon ein Drittelstern weniger
-(z.B. Rating 11 = 3⅔ statt 12 = 4 Sterne) reicht nicht, der Unterschied ist in der
-Anzeige leicht zu übersehen. Außerdem wertet das Spiel nur **neu gestartete**
-Sonden, nicht bereits platzierte.
+Ursache: Die Mission verlangt genau den **Bestwert des ganzen Sektors**. Hat das
+beste Feld 4 Sterne, zählt eine Sonde mit 3 Sternen nicht. Außerdem wertet das
+Spiel nur **neu gestartete** Sonden, nicht bereits platzierte.
 
 ## Was der Mod tut
 
-- **Toleranz** im Erfolgsvergleich (Default **-2** Rating-Punkte ≈ ⅔ Stern):
-  eine Sonde besteht, wenn ihr Rating bis zu 2 Punkte unter dem geforderten
-  liegt.
+- **Nachsicht** im Erfolgsvergleich: Eine Sonde darf **einen Stern** unter der
+  geforderten Bewertung liegen (einstellbar, 0 bis 2). Das Spiel kennt nur ganze
+  Sterne (`libraries/regionyields.xml`: 3, 6, 9, 12, 15 Punkte).
 - **Bereits platzierte** spielereigene Ressourcensonden im Zielsektor werden
-  ebenfalls geprüft (Loop alle 300 s, abschaltbar).
+  ebenfalls geprüft (alle 30 s, abschaltbar).
+- Auf Wunsch zählen platzierte Sonden **nur im Suchgebiet** der Karte.
 - Wirkt auch auf **bereits laufende** Missionen.
 - Gilt für alle Missionen, die dieselbe Vanilla-Bibliothek (`RML_Find_Resources`)
   nutzen, also auch für die Ressourcensuche in den Bergbau- und Hilfsmissionen
@@ -33,12 +31,13 @@ Mit installiertem [`sn_mod_support_apis`](https://steamcommunity.com/sharedfiles
 (Simple Menu API) erscheint unter **Einstellungen → Erweiterungen →
 Prospect Missions**:
 
-- *Nachsicht* (0 = streng/Vanilla … 6 = sehr leicht)
-- *Bereits platzierte Sonden mitzählen* (an/aus)
+- *Nachsicht in Sternen* (0 = streng/Vanilla, 1 = Default, 2 = sehr leicht)
+- *Bereits platzierte Sonden mitzählen* (an/aus, Default an)
+- *Nur im Suchgebiet* (an/aus, Default aus)
 - *Debug-Log* (an/aus, Default aus)
 
-Ohne SMAPI laufen die Defaults (Toleranz -2, vorhandene Sonden an,
-Debug-Log aus).
+Ohne SMAPI laufen die Defaults (ein Stern, vorhandene Sonden an,
+ganzer Sektor, Debug-Log aus).
 
 ## Save-Sicherheit
 
