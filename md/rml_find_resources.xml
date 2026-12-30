@@ -89,9 +89,9 @@
       </actions>
     </cue>
 
-    <!-- Treiber B: periodische Pruefung alle 300s, solange die Mission laeuft -->
+    <!-- Driver B: check every 30s while the mission runs, so placed probes and changed settings count soon -->
     <cue name="PM_CheckExistingProbes_Loop">
-      <delay exact="300s"/>
+      <delay exact="30s"/>
       <actions>
         <signal_cue cue="PM_CheckExistingProbes"/>
         <reset_cue cue="PM_CheckExistingProbes_Loop"/>
