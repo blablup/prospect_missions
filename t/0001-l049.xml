@@ -4,10 +4,10 @@
   <page id="55801" title="Prospect Missions" descr="Prospect Missions Tweak UI-Texte" voice="no">
     <t id="1">Prospect Missions Tweak</t>
     <t id="2">Prospect Missions</t>
-    <t id="10">Nachsicht in Sternen (0 = streng, 2 = sehr leicht)</t>
+    <t id="10">Nachsicht in Sternen \(0 = streng, 2 = sehr leicht\)</t>
     <t id="11">Bereits platzierte Ressourcensonden mitzählen</t>
     <t id="12">Passt die "Bezug aus lokalen Regionen"-Missionen an. So viele Sterne darf eine Sonde unter der geforderten Bewertung liegen.</t>
-    <t id="13">Debug-Log ins debuglog.log schreiben (Standard: aus)</t>
-    <t id="14">Platzierte Sonden zählen nur im Suchgebiet auf der Karte (Standard: aus)</t>
+    <t id="13">Debug-Log ins debuglog.log schreiben \(Standard: aus\)</t>
+    <t id="14">Platzierte Sonden zählen nur im Suchgebiet auf der Karte \(Standard: aus\)</t>
   </page>
 </language>
