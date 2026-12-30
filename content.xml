@@ -2,7 +2,7 @@
 <!--
   Prospect Missions Tweak
   Autor   : Rumo von Zamonien
-  Version : 101  (1.0.1)
+  Version : 102  (1.0.2, history in CHANGELOG.md)
   X4      : 9.x
 
   Macht die generischen "Bezug aus lokalen Regionen"-Missionen
@@ -32,9 +32,9 @@
 <content
   id="prospect_missions"
   name="Prospect Missions Tweak"
-  description="Makes the generic 'Find Resources' guild missions playable again. Adds a configurable yield-rating tolerance so probes with the visibly required number of stars actually count, and also evaluates resource probes you already placed in the target sector. Works on missions already in progress. Optional in-game options menu via Simple Menu API."
-  version="101"
-  date="2026-06-24"
+  description="Makes the generic 'Find Resources' guild missions playable again. Adds a configurable yield-rating tolerance so probes slightly below the best deposit of the sector count, and also evaluates resource probes you already placed in the target sector. Works on missions already in progress. Optional in-game options menu via Simple Menu API."
+  version="102"
+  date="2026-12-30"
   author="Rumo von Zamonien"
   save="false"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
