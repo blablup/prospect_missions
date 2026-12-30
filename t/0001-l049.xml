@@ -9,5 +9,6 @@
     <t id="12">Passt die "Bezug aus lokalen Regionen"-Missionen an. So viele Sterne darf eine Sonde unter der geforderten Bewertung liegen.</t>
     <t id="13">Debug-Log ins debuglog.log schreiben \(Standard: aus\)</t>
     <t id="14">Platzierte Sonden zählen nur im Suchgebiet auf der Karte \(Standard: aus\)</t>
+    <t id="15">Platzierte Sonden prüfen alle</t>
   </page>
 </language>

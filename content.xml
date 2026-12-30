@@ -13,7 +13,7 @@
       (seit 1.1.0 in ganzen Sternen, Default ein Stern). Vanilla verlangt den
       Bestwert des ganzen Sektors.
     - Bereits platzierte Spieler-Ressourcensonden im Zielsektor werden
-      ebenfalls geprueft (Loop alle 30s, abschaltbar). Vanilla wertet nur
+      ebenfalls geprueft (Loop alle 30s, einstellbar, abschaltbar). Vanilla wertet nur
       neu gestartete Sonden.
     - Wirkt auch auf bereits laufende Missionen (MD-Action-Logik wird beim
       Laden neu eingelesen).

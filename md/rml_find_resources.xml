@@ -92,9 +92,9 @@
       </actions>
     </cue>
 
-    <!-- Driver B: check every 30s while the mission runs, so placed probes and changed settings count soon -->
+    <!-- Driver B: periodic check while the mission runs. A changed interval applies after the current wait. -->
     <cue name="PM_CheckExistingProbes_Loop">
-      <delay exact="30s"/>
+      <delay exact="(if global.$pm_interval? then global.$pm_interval else 30) * 1s"/>
       <actions>
         <signal_cue cue="PM_CheckExistingProbes"/>
         <reset_cue cue="PM_CheckExistingProbes_Loop"/>

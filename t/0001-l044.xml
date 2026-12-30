@@ -9,5 +9,6 @@
     <t id="12">Adjusts the 'Find Resources' guild missions. A probe may miss the required rating by this many stars.</t>
     <t id="13">Write debug log to debuglog.log \(default: off\)</t>
     <t id="14">Placed probes count only inside the search area shown on the map \(default: off\)</t>
+    <t id="15">Check placed probes every</t>
   </page>
 </language>

@@ -19,6 +19,7 @@ Thanks for the comments on Nexus, they led to these fixes.
 
 ### Added
 - Option: placed probes count only inside the search area shown on the map (default: off).
+- Option: time between two checks of the placed probes, 10 to 300 s (default: 30 s).
 
 ### Docs
 - Corrected the explanation: the mission demands the best rating of the whole sector.

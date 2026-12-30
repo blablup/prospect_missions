@@ -32,6 +32,8 @@
         <set_value name="global.$pm_check_existing" exact="true"/>
         <!-- Count placed probes only inside the search area shown on the map. Default off. -->
         <set_value name="global.$pm_area_only" exact="false"/>
+        <!-- Seconds between two checks of the placed probes. -->
+        <set_value name="global.$pm_interval" exact="30"/>
         <!-- Debug-Log ins debuglog.log. Default aus. -->
         <set_value name="global.$pm_debug" exact="false"/>
 
@@ -44,6 +46,9 @@
         </do_if>
         <do_if value="player.entity.$pm_saved_area_only?">
           <set_value name="global.$pm_area_only" exact="player.entity.$pm_saved_area_only"/>
+        </do_if>
+        <do_if value="player.entity.$pm_saved_interval?">
+          <set_value name="global.$pm_interval" exact="player.entity.$pm_saved_interval"/>
         </do_if>
         <do_if value="player.entity.$pm_saved_debug?">
           <set_value name="global.$pm_debug" exact="player.entity.$pm_saved_debug"/>
@@ -102,6 +107,7 @@
         <set_value name="$tol_display" exact="if global.$pm_tolerance? then (-global.$pm_tolerance)i / 3 else 1"/>
         <set_value name="$chk" exact="if global.$pm_check_existing? then global.$pm_check_existing else true"/>
         <set_value name="$area" exact="if global.$pm_area_only? then global.$pm_area_only else false"/>
+        <set_value name="$interval" exact="if global.$pm_interval? then global.$pm_interval else 30"/>
         <set_value name="$dbg" exact="if global.$pm_debug? then global.$pm_debug else false"/>
 
         <!-- Hinweiszeile -->
@@ -141,6 +147,17 @@
         <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text"
           param="table[$col=2, $colSpan=2, $halign='left', $text=readtext.{55801}.{14}]"/>
 
+        <!-- Slider: seconds between two checks of the placed probes -->
+        <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"
+          param="table[$selectable=true]"/>
+        <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text"
+          param="table[$col=1, $text=readtext.{55801}.{15}]"/>
+        <signal_cue_instantly cue="md.Simple_Menu_API.Make_Slider"
+          param="table[$col=2, $colSpan=2,
+                       $min=10, $max=300, $start=$interval, $step=10, $suffix='s',
+                       $echo='pm_interval',
+                       $onSliderCellConfirm=PM_Slider_Confirm]"/>
+
         <!-- Debug-Log-Checkbox -->
         <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row"
           param="table[$selectable=true]"/>
@@ -153,7 +170,7 @@
       </actions>
     </cue>
 
-    <!-- Slider bestaetigt -> Toleranz speichern (global + persistent) -->
+    <!-- Slider bestaetigt -> Toleranz bzw. Pruefintervall speichern (global + persistent) -->
     <cue name="PM_Slider_Confirm" instantiate="true">
       <conditions><event_cue_signalled/></conditions>
       <actions>
@@ -164,6 +181,13 @@
             <debug_text text="'[PM] Toleranz: ' + global.$pm_tolerance" filter="error"/>
           </do_if>
         </do_if>
+        <do_elseif value="event.param.$echo == 'pm_interval'">
+          <set_value name="global.$pm_interval"             exact="(event.param.$value)i"/>
+          <set_value name="player.entity.$pm_saved_interval" exact="(event.param.$value)i"/>
+          <do_if value="global.$pm_debug? and global.$pm_debug">
+            <debug_text text="'[PM] Interval: ' + global.$pm_interval" filter="error"/>
+          </do_if>
+        </do_elseif>
       </actions>
     </cue>
 

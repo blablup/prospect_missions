@@ -18,7 +18,7 @@ Spiel nur **neu gestartete** Sonden, nicht bereits platzierte.
   geforderten Bewertung liegen (einstellbar, 0 bis 2). Das Spiel kennt nur ganze
   Sterne (`libraries/regionyields.xml`: 3, 6, 9, 12, 15 Punkte).
 - **Bereits platzierte** spielereigene Ressourcensonden im Zielsektor werden
-  ebenfalls geprüft (alle 30 s, abschaltbar).
+  ebenfalls geprüft (alle 30 s, einstellbar von 10 bis 300 s, abschaltbar).
 - Auf Wunsch zählen platzierte Sonden **nur im Suchgebiet** der Karte.
 - Wirkt auch auf **bereits laufende** Missionen.
 - Gilt für alle Missionen, die dieselbe Vanilla-Bibliothek (`RML_Find_Resources`)
@@ -34,6 +34,7 @@ Prospect Missions**:
 - *Nachsicht in Sternen* (0 = streng/Vanilla, 1 = Default, 2 = sehr leicht)
 - *Bereits platzierte Sonden mitzählen* (an/aus, Default an)
 - *Nur im Suchgebiet* (an/aus, Default aus)
+- *Platzierte Sonden prüfen alle* (10 bis 300 s, Default 30 s)
 - *Debug-Log* (an/aus, Default aus)
 
 Ohne SMAPI laufen die Defaults (ein Stern, vorhandene Sonden an,
