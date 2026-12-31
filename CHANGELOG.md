@@ -3,7 +3,7 @@
 All notable changes to **Prospect Missions Tweak**.
 The `version` attribute in `content.xml` is the release without dots (`110` = 1.1.0).
 
-## [1.1.0] — 2026-12-30
+## [1.1.0] — 2026-12-31
 
 Thanks for the comments on Nexus, they led to these fixes.
 

@@ -34,7 +34,7 @@
   name="Prospect Missions Tweak"
   description="Makes the generic 'Find Resources' guild missions playable again. Probes may miss the best rating of the sector by a configurable number of stars, and also evaluates resource probes you already placed in the target sector. Works on missions already in progress. Optional in-game options menu via Simple Menu API."
   version="110"
-  date="2026-12-30"
+  date="2026-12-31"
   author="Rumo von Zamonien"
   save="false"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
